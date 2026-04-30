@@ -159,3 +159,179 @@
 | `utme` | Rounded UTM easting/grid x index. |
 | `utmn` | Rounded UTM northing/grid y index. |
 | `partition` | Spatial partition number assigned to each grid cell. |
+
+
+
+
+
+
+
+
+
+---------------------------------------------
+## File and Folder Structure
+
+This is the main covariates data folder. Stored in variable: `path`
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/
+```
+
+---
+
+This is the dissolved boundary shapefile. Stored in variable: `grid_d`
+
+```text
+/home/shared_dir/s3bucket/EF/data/EF_boundary.shp
+```
+
+---
+
+This is the main raster grid file. Loaded into variable: `rastergrid`
+
+```text
+/home/shared_dir/s3bucket/EF/data/ef_rastergrid.tif
+```
+
+---
+
+This is the folder containing current raster grid tiles. Stored in variable: `tilespath`
+
+```text
+/home/shared_dir/s3bucket/EF/data/grid_tiles/
+```
+
+---
+
+This is the folder containing old raster grid tiles. Stored in variable: `oldtilespath`
+
+```text
+/home/shared_dir/s3bucket/EF/data/grid_tiles_old/
+```
+
+---
+
+This is the folder where static covariate outputs are saved. Created using: `path`
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/static_RDS/
+```
+
+Each tile output file is saved as:
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/static_RDS/<tilename>_grid_static.rds
+```
+
+---
+
+This is the folder where dynamic covariate outputs are saved. Created using: `path`
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/dynamic_RDS/
+```
+
+---
+
+This is the coastline shapefile path. Built from variables: `dcoastpath` + `dcoastfile`
+
+```text
+C:/Users/Owner/Desktop/Waterfowl/data/coastal_waters_North_America_simple_line.shp
+```
+
+---
+
+This is the river/stream shapefile path. Built from variables: `driverpath` + `driverfile`
+
+```text
+C:/Users/Owner/Desktop/Waterfowl/data/rivers_streams_poly.shp
+```
+
+---
+
+This is the lake shapefile path. Built from variables: `dlakepath` + `dlakefile`
+
+```text
+C:/Users/Owner/Desktop/Waterfowl/data/lakes.shp
+```
+
+---
+
+This is the lake proximity raster (distance to nearest lake). Loaded into variable: `prox`
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/EF_lakes_all.tif
+```
+
+---
+
+This is the river proximity raster (distance to nearest river). Loaded into variable: `prox`
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/EF_rivers_all.tif
+```
+
+---
+
+This is the radar metadata file. Loaded into variable: `radars_all`
+
+```text
+/home/shared_dir/s3bucket/EF/data/eastern_flyways_radars_update.csv
+```
+
+---
+
+This is the radar summary/base grid folder. Stored in variable: `radarpath`
+
+```text
+/home/shared_dir/s3bucket/EF/basegrids/
+```
+
+---
+
+This is the folder containing spatial intersect files. Stored in variable: `interpath`
+
+```text
+/home/shared_dir/s3bucket/EF/data/intersects/
+```
+
+---
+
+This is the DEM data folder. Stored in variable: `demdir`
+
+```text
+C:/Users/Owner/Desktop/Waterfowl/EF/dem/
+```
+
+---
+
+This is the DEM chunk folder (created during processing if `demchunk = "y"`)
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/DEM/
+```
+
+---
+
+This is the saved DEM summary file (mean elevation per grid cell)
+
+```text
+C:/Users/Owner/Desktop/Waterfowl/EF/dem/dem.rds
+```
+
+
+# Final Output Produced So Far
+
+For every tile, the script creates one static RDS file:
+
+```text
+/home/shared_dir/s3bucket/EF/data/covariates/static_RDS/<tilename>_grid_static.rds
+```
+
+Each file contains a table like:
+
+```text
+id | lon_e | lat_n | dcoast | dlakes | drivers | dradar | partition | ...
+```
+
+Each row represents one grid cell in that tile.

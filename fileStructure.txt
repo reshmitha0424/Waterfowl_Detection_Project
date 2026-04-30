@@ -1,0 +1,68 @@
+EF Project File Structure (Visual)
+
+Server Path Structure
+
+/home/shared_dir/s3bucket/EF/
+│
+├── basegrids/                          ← radar summaries (radarpath)
+│
+├── data/
+│   │
+│   ├── EF_boundary.shp                 ← study area boundary (grid_d)
+│   ├── ef_rastergrid.tif               ← main raster grid (rastergrid)
+│   ├── eastern_flyways_radars_update.csv  ← radar metadata (radars_all)
+│   │
+│   ├── grid_tiles/                     ← current tiles (tilespath)
+│   │   ├── tile_001.tif
+│   │   ├── tile_002.tif
+│   │   └── ...
+│   │
+│   ├── grid_tiles_old/                 ← old tiles (oldtilespath)
+│   │   ├── tile_001.tif
+│   │   └── ...
+│   │
+│   ├── intersects/                     ← spatial intersect files (interpath)
+│   │
+│   └── covariates/                     ← main covariates folder (path)
+│       │
+│       ├── static_RDS/                 ← static outputs (FINAL OUTPUTS)
+│       │   ├── tile_001_grid_static.rds
+│       │   ├── tile_002_grid_static.rds
+│       │   └── ...
+│       │
+│       ├── dynamic_RDS/                ← dynamic outputs (time-based)
+│       │
+│       ├── DEM/                        ← DEM chunks (if demchunk = "y")
+│       │   ├── chunk_1.grd
+│       │   ├── chunk_2.grd
+│       │   └── ...
+│       │
+│       ├── EF_lakes_all.tif            ← lake distance raster
+│       └── EF_rivers_all.tif           ← river distance raster
+│
+
+
+
+Local (Windows) Paths Used in Code
+
+C:/Users/Owner/Desktop/Waterfowl/
+│
+├── data/
+│   ├── coastal_waters_North_America_simple_line.shp  ← coastline shapefile
+│   ├── rivers_streams_poly.shp                       ← river shapefile
+│   └── lakes.shp                                     ← lake shapefile
+│
+└── EF/
+    └── dem/                                          ← DEM storage (demdir)
+        └── dem.rds                                   ← elevation summary output
+
+
+Key Understanding
+
+- grid_tiles/ → input raster tiles (starting point)
+- covariates/ → where all processing happens
+- static_RDS/ → FINAL per-tile datasets used for modeling
+- dynamic_RDS/ → time-based covariates (later steps)
+- DEM/ → temporary chunk files for large elevation processing
+- .tif → raster inputs (distance/proximity maps)
+- .rds → processed outputs (ready-to-use tables)
